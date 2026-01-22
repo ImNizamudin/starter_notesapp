@@ -1,0 +1,422 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+.ql-toolbar.ql-snow {
+  background: #1f2937; /* bg-gray-800 */
+  border: 1px solid #374151; /* border-gray-700 */
+}
+
+.ql-container.ql-snow {
+  background: #111827; /* bg-gray-900 */
+  border: 1px solid #374151;
+  color: #f9fafb; /* text-gray-100 */
+  min-height: 300px; /* tinggi editor */
+}
+
+/* Icon toolbar lebih terang */
+.ql-toolbar .ql-stroke {
+  stroke: #e5e7eb !important; /* text-gray-200 */
+}
+
+.ql-toolbar .ql-fill {
+  fill: #e5e7eb !important;
+}
+
+.ql-toolbar .ql-picker {
+  color: #e5e7eb !important;
+}
+
+/* Dropdown background */
+.ql-picker-options {
+  background: #1f2937 !important;
+  border: 1px solid #374151 !important;
+}
+
+.ql-editor code {
+  background: #1e293b !important; /* bg-slate-800 */
+  color: #f9fafb !important; /* text-gray-100 */
+  border-radius: 0.375rem; /* rounded-md */
+  padding: 0.5rem 0.75rem; /* px-3 py-2 */
+  font-family: monospace;
+  white-space: pre-wrap; /* biar nggak overflow */
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#session-expired-modal {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+}
+
+#session-expired-ok-btn {
+  transition: all 0.2s ease-in-out;
+}
+
+#session-expired-ok-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* quill komen notedetail */
+.auto-resize-quill .ql-editor {
+  min-height: 20px;
+  max-height: 400px; /* Batas maksimal optional */
+  overflow-y: auto;
+}
+
+.auto-resize-quill .ql-container {
+  height: auto;
+  min-height: 20px;
+}
+
+/* Tambahkan di file CSS global */
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent body scroll when mobile menu is open */
+body.menu-open {
+  overflow: hidden;
+}
+
+@layer base {
+  body {
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    @apply bg-background text-text-primary;
+  }
+}
+
+@layer components {
+  .kanban-column {
+    @apply bg-white rounded-lg shadow-card border border-border p-4;
+  }
+
+  .kanban-card {
+    @apply bg-card-bg rounded-lg shadow-card border border-border hover:shadow-card-hover transition-shadow;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors font-medium;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-4 py-2 rounded-lg hover:bg-secondary/90 transition-colors font-medium;
+  }
+
+  .btn-danger {
+    @apply bg-danger text-white px-4 py-2 rounded-lg hover:bg-danger/90 transition-colors font-medium;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary;
+  }
+
+  .progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-2 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-success transition-all duration-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded hover:bg-gray-400;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Drag and drop styles */
+.dragging {
+  @apply rotate-3 opacity-90;
+}
+
+/* Skeleton loading */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+.scroll-container {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.checklist-item-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.checklist-item-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+
+.checklist-item-exit {
+  opacity: 1;
+}
+
+.checklist-item-exit-active {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+
+[role="button"] {
+  transition:
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Better drag handle */
+.drag-handle {
+  cursor: grab;
+  transition: all 150ms ease;
+  opacity: 0.6;
+}
+
+.drag-handle:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+  opacity: 1;
+}
+
+/* Smooth column reordering */
+.kanban-column {
+  transition:
+    transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth card reordering */
+.kanban-card {
+  transition:
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Drop preview styling */
+[data-dnd-kit-sortable-strategy] > * {
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Remove default outlines and add custom focus */
+[data-dnd-kit-draggable]:focus {
+  outline: none;
+}
+
+[data-dnd-kit-draggable]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Smooth drag and drop untuk cards */
+[data-dnd-kit-sortable] {
+  transition:
+    transform 150ms ease,
+    opacity 150ms ease;
+}
+
+/* Efek ketika card sedang di-drag */
+.kanban-card-dragging {
+  transform: rotate(2deg);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0.95;
+}
+
+/* Efek untuk kolom yang sedang di-drag */
+.kanban-column-dragging {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  transform: rotate(1deg);
+}
+
+/* Visual feedback untuk drop target */
+.drop-indicator {
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+  margin: 4px 8px;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.drop-indicator.active {
+  opacity: 1;
+}
+
+/* Card sorting animation */
+.card-sorting {
+  transition:
+    transform 150ms ease,
+    margin 150ms ease;
+}
+
+/* Smooth auto-scroll */
+.kanban-scroll-container {
+  scroll-behavior: smooth;
+}
+
+/* Hover effects for draggable items */
+[data-dnd-kit-draggable]:hover {
+  transition:
+    transform 100ms ease,
+    box-shadow 100ms ease;
+}
+
+[data-dnd-kit-draggable]:hover:not([data-dnd-kit-dragging]) {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* terdapat css bagian lain buat baru dibawah ini */
